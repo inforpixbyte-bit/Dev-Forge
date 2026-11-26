@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">DevForge</string>
+    <string name="auth_tagline">AI-Powered Package Intelligence, Reactive Studio &amp; Cloud Telemetry</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_board">Board</string>
+    <string name="nav_cloud">Cloud</string>
+    <string name="search_hint">Search Maven, npm, GitHub, or ask AI...</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="kanban_empty_illustration_desc">Friendly illustration for an empty Kanban column</string>
+    <string name="kanban_empty_default_subtitle">Drag a card here from another column or add a new task to get rolling.</string>
+    <string name="kanban_empty_add_action">Add task</string>
+</resources>

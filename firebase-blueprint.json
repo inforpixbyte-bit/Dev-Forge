@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "ProjectDoc": {
+      "title": "ProjectDoc",
+      "description": "Synced developer workspace project containing HTML/Web code, Kotlin/Gradle config, architecture docs, visual diagram JSON, and optional E2EE ciphertext.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "name": { "type": "string", "description": "Project display name" },
+        "description": { "type": "string", "description": "Project summary" },
+        "stack": { "type": "string", "description": "Primary tech stack" },
+        "tier": { "type": "string", "enum": ["FREE", "PRO", "ENTERPRISE"] },
+        "encryptedSecrets": { "type": "string", "description": "Optional AES-256-GCM encrypted workspace payload" },
+        "htmlContent": { "type": "string", "description": "Editable HTML/CSS/JS source for live preview and PWA conversion" },
+        "kotlinContent": { "type": "string", "description": "Editable Kotlin or Gradle build configuration" },
+        "architectureDoc": { "type": "string", "description": "Generated architecture, roadmap, and command documentation" },
+        "diagramNodesJson": { "type": "string", "description": "JSON representation of system architecture diagram nodes and edges" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "description", "stack", "tier", "htmlContent", "kotlinContent", "architectureDoc", "diagramNodesJson", "createdAt", "updatedAt"]
+    },
+    "RoadmapTask": {
+      "title": "RoadmapTask",
+      "description": "Kanban roadmap task supporting customizable columns, tags, story points, checklist progress, real-time sync, and drag-and-drop reordering.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "projectId": { "type": "string", "description": "Associated project document ID" },
+        "title": { "type": "string", "description": "Task title" },
+        "summary": { "type": "string", "description": "Task details" },
+        "columnStatus": { "type": "string", "description": "Kanban column key (e.g., BACKLOG, IN_PROGRESS, AUDIT_QA, SHIPPED, or custom uppercase key)" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "assignee": { "type": "string", "description": "Assigned contributor or team" },
+        "sortOrder": { "type": "integer", "description": "Position within Kanban column" },
+        "tagsCsv": { "type": "string", "description": "Comma-separated labels" },
+        "storyPoints": { "type": "integer", "description": "Effort points (0-100)" },
+        "dueDateLabel": { "type": "string", "description": "Optional sprint or due date label" },
+        "checklistDone": { "type": "integer", "description": "Completed subtask count" },
+        "checklistTotal": { "type": "integer", "description": "Total subtask count" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "projectId", "title", "summary", "columnStatus", "priority", "assignee", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "KanbanColumnConfig": {
+      "title": "KanbanColumnConfig",
+      "description": "User-customizable Kanban column configuration with title, accent color, WIP limit, and sort order.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "columnKey": { "type": "string", "description": "Immutable uppercase column status key" },
+        "title": { "type": "string", "description": "Display column title" },
+        "colorHex": { "type": "integer", "description": "ARGB hex color value" },
+        "wipLimit": { "type": "integer", "description": "Work-in-progress limit (0 for unlimited)" },
+        "sortOrder": { "type": "integer", "description": "Column order left-to-right" },
+        "systemDefault": { "type": "boolean", "description": "Whether column belongs to default starter set" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "columnKey", "title", "colorHex", "wipLimit", "sortOrder", "systemDefault", "createdAt", "updatedAt"]
+    },
+    "TenantWorkspace": {
+      "title": "TenantWorkspace",
+      "description": "Multi-tenant cloud workspace access control and security policy configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "name": { "type": "string", "description": "Tenant organization name" },
+        "tenantSlug": { "type": "string", "description": "URL-safe tenant identifier" },
+        "planTier": { "type": "string", "enum": ["FREE_CONTRIBUTOR", "TEAM_PRO", "ENTERPRISE_SCALE"] },
+        "mfaEnforced": { "type": "boolean", "description": "Multi-factor enforcement toggle" },
+        "e2eeEnabled": { "type": "boolean", "description": "Client-side AES-256-GCM encryption enabled" },
+        "memberCount": { "type": "integer", "description": "Active team members" },
+        "roleSummary": { "type": "string", "description": "RBAC allocation summary" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "name", "tenantSlug", "planTier", "mfaEnforced", "e2eeEnabled", "memberCount", "roleSummary", "createdAt", "updatedAt"]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Immutable compliance, dependency audit, CI/CD, and security event log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "action": { "type": "string", "description": "Event action code" },
+        "category": { "type": "string", "enum": ["SECURITY", "CICD", "DEPENDENCY", "WORKSPACE", "SYNC"] },
+        "target": { "type": "string", "description": "Target package, pipeline, or resource" },
+        "detail": { "type": "string", "description": "Audit details" },
+        "status": { "type": "string", "enum": ["SUCCESS", "WARNING", "FAILED"] },
+        "durationMs": { "type": "integer", "description": "Operation duration in milliseconds" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "action", "category", "target", "detail", "status", "durationMs", "createdAt"]
+    },
+    "SyncChatMessage": {
+      "title": "SyncChatMessage",
+      "description": "Real-time synced AI workspace chat and code analysis messages.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "projectId": { "type": "string", "description": "Project context ID" },
+        "senderRole": { "type": "string", "enum": ["USER", "ASSISTANT"] },
+        "mode": { "type": "string", "enum": ["CHAT", "DEEP_THINK", "CODE_AUDIT", "DOCS"] },
+        "body": { "type": "string", "description": "Message text or markdown response" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submitted via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "projectId", "senderRole", "mode", "body", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectDoc" },
+      "description": "User-owned synced workspace projects"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/RoadmapTask" },
+      "description": "User-owned Kanban roadmap tasks"
+    },
+    "/users/{userId}/boardColumns/{columnId}": {
+      "schema": { "$ref": "#/entities/KanbanColumnConfig" },
+      "description": "User-owned customizable Kanban board columns"
+    },
+    "/users/{userId}/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/TenantWorkspace" },
+      "description": "User-owned multi-tenant RBAC and security workspaces"
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Immutable user-owned compliance and deployment audit logs"
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/SyncChatMessage" },
+      "description": "User-owned synced AI studio chat history"
+    }
+  }
+}

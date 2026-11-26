@@ -1,0 +1,6 @@
+{
+  "name": "DevForge",
+  "description": "AI-powered open-source package discovery, code intelligence, project roadmap & Kanban workspace, and centralized cloud telemetry dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
